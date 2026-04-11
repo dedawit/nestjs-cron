@@ -2,11 +2,11 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ScheduleModule } from '@nestjs/schedule';
-import { DynamicIntervalService } from './dynamic-interval.service';
+import { DynamicTimeoutService } from './dynamic-timeout.service';
 
 @Module({
   imports: [ScheduleModule.forRoot()],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, DynamicTimeoutService],
 })
 export class AppModule {}
